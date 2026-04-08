@@ -6,8 +6,8 @@ import { Movimentacao } from './movimentacao.entity';
 import { Produto } from 'src/produtos/produto.entity';
 
 @Module({
-  imports:[TypeOrmModule.forFeature([Movimentacao, Produto])],
+  imports: [TypeOrmModule.forFeature([Movimentacao, Produto])],
   controllers: [MovimentacoesController],
-  providers: [MovimentacoesService]
+  providers: [MovimentacoesService],
 })
 export class MovimentacoesModule {}

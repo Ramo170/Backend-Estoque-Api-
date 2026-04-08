@@ -1,25 +1,24 @@
-import { Movimentacao } from "src/movimentacoes/movimentacao.entity"
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm"
-
+/* eslint-disable prettier/prettier */
+import { Movimentacao } from 'src/movimentacoes/movimentacao.entity';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
-export class Produto{
+export class Produto {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @PrimaryGeneratedColumn()
-    id:number
+  @Column()
+  nome: string;
 
-    @Column()
-    nome:string
+  @Column()
+  descricao: string;
 
-    @Column()
-    descricao:string
+  @Column()
+  estoque: number;
 
-    @Column()
-    estoque:number
-    
-    @Column()
-    estoqueMinimo:number
+  @Column()
+  estoqueMinimo: number;
 
-    @OneToMany(()=>Movimentacao, (mov) => mov.produto)
-    movimentacoes: Movimentacao[]
+  @OneToMany(() => Movimentacao, (mov) => mov.produto)
+  movimentacoes: Movimentacao[];
 }

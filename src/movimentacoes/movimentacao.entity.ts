@@ -1,22 +1,20 @@
-import { Produto } from "src/produtos/produto.entity";
-import { Column, Entity, ManyToOne, PrimaryColumn } from "typeorm";
+import { Produto } from 'src/produtos/produto.entity';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
-export class Movimentacao{
+export class Movimentacao {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @PrimaryColumn()
-    id:number
+  @Column()
+  tipo: string;
 
-    @Column()
-    tipo:string
+  @Column()
+  quantidade: number;
 
-    @Column()
-    quantidade:number
+  @Column()
+  data: Date;
 
-    @Column()
-    data: Date
-
-    @ManyToOne(()=>Produto, (produto)=>produto.movimentacoes)
-    produto: Produto
-
+  @ManyToOne(() => Produto, (produto) => produto.movimentacoes)
+  produto: Produto;
 }

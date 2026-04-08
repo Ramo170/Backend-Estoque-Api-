@@ -5,8 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Produto } from './produto.entity';
 
 @Module({
-  imports:[TypeOrmModule.forFeature([Produto])],
+  imports: [TypeOrmModule.forFeature([Produto])],
   controllers: [ProdutosController],
-  providers: [ProdutosService]
+  providers: [ProdutosService],
 })
 export class ProdutosModule {}
